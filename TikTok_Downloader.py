@@ -63,7 +63,7 @@ class TikTokDownloader:
         print(c("\nAge-restricted post. Retrying with Chrome cookies...", "yellow"))
         print(c("You need to be logged into TikTok in Chrome for this to work.", "yellow"))
         print(c("Enter your computer password when prompted.\n", "yellow"))
-        result = subprocess.run(["yt-dlp", "--cookies-from-browser", "chrome", "-f", "best", "-o", output_path, video_url])
+        result = subprocess.run(["yt-dlp", "--cookies-from-browser", "chrome", "-f", "b", "-o", output_path, video_url])
         
         if result.returncode == 0:
             print(c(f"Video successfully downloaded: {output_path}", "green"))
