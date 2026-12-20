@@ -44,6 +44,11 @@ job.DownloadJob(url).run()
 
 files = sorted(SAVE_DIR.glob(f"{name}_*"))
 
+if len(files) == 1:
+    new_path = SAVE_DIR / f"{name}{files[0].suffix}"
+    files[0].rename(new_path)
+    files = [new_path]
+
 # Single image -> drop the _1 suffix
 if files:
     print(f"\nSaved {len(files)} file(s) to {SAVE_DIR}:")
