@@ -159,6 +159,11 @@ if __name__ == "__main__":
     # downloader.download_video(video_url)
     
     # With custom filename
-    downloader.download_video(video_url, custom_name=new_file_name)
-    
+    downloaded_file = downloader.download_video(video_url, custom_name=new_file_name)
+
     subprocess.run(["open", "../tiktoks"])
+
+    if downloaded_file:
+        open_file = input(f"\n{c('Do you want to open the file? (y/n)', 'magenta')}: ").strip().lower()
+        if open_file in ("y", "yes"):
+            subprocess.run(["open", downloaded_file])
