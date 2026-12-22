@@ -48,6 +48,8 @@ These are more modern python files I've created.
 
 - <b>TikTok_Downloader.py</b>: CLI tool to download TikTok Videos.
 
+- <b>TT_Slideshows.py</b>: CLI tool to download TikTok slideshows (photo posts) using gallery-dl. Saves the images as Pic1, Pic2, etc. along with the audio and an info.json file with the account name, tag, caption, number of pics, and date posted.
+
 - <b>Twitter_Downloader.py</b>: A program that uses yt-dlp to download Twitter/X videos. It can also be used to download YouTube videos.
 
 - <b>utc_to_standard.py</b>: Converts UTC time to Eastern Standard time.
