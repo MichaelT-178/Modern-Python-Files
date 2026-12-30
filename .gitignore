@@ -1,6 +1,28 @@
 credentials
 
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
+# Virtual environment
+venv/
+
+# Environment variables
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Build / dist
+dist/
+build/
+
+# IDE (optional but recommended)
 .vscode/
+.idea/
