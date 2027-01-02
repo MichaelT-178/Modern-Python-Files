@@ -4,7 +4,7 @@ These are more modern python files I've created.
 ### What these files do
 - <b>analyze_excel.py</b>: Reads the values from an Excel spreadsheet.
 
-- <b>clip_mp4_alternate.py</b>: Clips a section of an mp4 clip using moviepy. 
+- <b>clip_mp4_alternate.py</b>: Clips a section of an mp4 clip using ffmpeg (no prompt to delete the original). 
 
 - <b>clip_mp4.py</b>: Clips a section of an mp4 clip using ffmpeg.
 
