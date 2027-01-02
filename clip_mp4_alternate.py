@@ -1,6 +1,5 @@
 import os
 import subprocess
-from moviepy.video.io.VideoFileClip import VideoFileClip
 from termcolor import colored as c
 
 def time_to_seconds(time_str):
@@ -25,6 +24,45 @@ def time_to_seconds(time_str):
         return int(parts[0])
     else:
         raise ValueError(f"Invalid time format: {time_str}")
+
+def get_duration(path):
+    """
+    Get the duration of a media file in seconds, using ffprobe.
+    """
+    result = subprocess.run(
+        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+        stdout=subprocess.PIPE, text=True, check=True
+    )
+    return float(result.stdout)
+
+def clip_video(input_path, output_path, start, end):
+    """
+    Re-encode the section of a video between start and end (in seconds) to an mp4.
+    Negative times count back from the end of the video.
+
+    NOTE: You need ffmpeg installed (brew install ffmpeg)
+    """
+    duration = get_duration(input_path)
+
+    if start < 0:
+        start += duration
+    if end < 0:
+        end += duration
+
+    if start >= duration:
+        raise ValueError(f"Start time ({start}s) should be smaller than the video's duration ({duration:.2f}s).")
+    if end <= start:
+        raise ValueError(f"End time ({end}s) should be after the start time ({start}s).")
+
+    subprocess.run([
+        'ffmpeg', '-y', '-loglevel', 'error', '-stats',
+        '-ss', str(start), '-i', input_path, '-t', str(end - start),
+        '-map', '0:v:0', '-map', '0:a:0?',  # First video track, plus audio if there is any
+        '-map_metadata', '-1', '-map_chapters', '-1',
+        '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-fps_mode', 'cfr',
+        '-c:a', 'aac', '-ar', '44100', '-ac', '2',
+        output_path
+    ], stdin=subprocess.DEVNULL, check=True)
 
 subprocess.run('clear', shell=True)
 
@@ -90,18 +128,7 @@ new_file_name = input(c("\nName the clipped file (no extension): ", 'magenta'))
 output_path = path_to_original_file + '/' + new_file_name + '.mp4'
 
 
-with VideoFileClip(original_full_path) as video:
-    video = video.with_audio(video.audio)
-
-    clipped = video.subclipped(start_time, end_time)
-
-    clipped.write_videofile(
-        output_path,
-        codec="libx264",
-        audio_codec="aac",
-        temp_audiofile="temp-audio.m4a",
-        remove_temp=True
-    )
+clip_video(original_full_path, output_path, start_time_seconds, end_time_seconds)
 
 print(c('\nFile saved successfully!', 'green'))
 
